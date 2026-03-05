@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: #f5c842;
+  color: #2c2416;
+}
+
+body {
+  background: #faf8f0;
+  font-family: 'DM Sans', sans-serif;
+  color: #2c2416;
+  min-height: 100vh;
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50%       { transform: rotate(5deg); }
+}
+@keyframes bobble {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-8px) scale(1.05); }
+}
+
+/* ── Nav links ──────────────────────────────────────────── */
+.nav-lnk {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .68rem;
+  color: #9e9080;
+  letter-spacing: .1em;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color .15s;
+  padding: 4px 0;
+}
+.nav-lnk:hover { color: #b8900a; }
+
+/* ── Responsive bento ───────────────────────────────────── */
+@media (max-width: 680px) {
+  .bento {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "photo"
+      "hero"
+      "avatar"
+      "contact"
+      "project"
+      "techstack" !important;
+  }
+}
+@media (min-width: 681px) and (max-width: 1020px) {
+  .bento {
+    grid-template-columns: 180px 1fr !important;
+    grid-template-areas:
+      "photo hero"
+      "avatar hero"
+      "contact project"
+      "techstack project" !important;
+  }
+}
